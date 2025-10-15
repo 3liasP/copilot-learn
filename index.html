@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Copilot Learn - Interactive Prototype</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <div class="nav-bar">
+      <button class="nav-btn active" onclick="showScreen(1)">
+        Screen 1: Learning Moment
+      </button>
+      <button class="nav-btn" onclick="showScreen(2)">
+        Screen 2: Expanded Card
+      </button>
+      <button class="nav-btn" onclick="showScreen(3)">
+        Screen 3: Dashboard
+      </button>
+      <button class="nav-btn" onclick="showScreen(4)">
+        Screen 4: Settings
+      </button>
+    </div>
+
+    <!-- Screen 1: Code Editor with Learning Moment -->
+    <div id="screen1" class="screen active">
+      <div class="editor-container">
+        <div class="sidebar">
+          <div class="sidebar-icon">📁</div>
+          <div class="sidebar-icon">🔍</div>
+          <div class="sidebar-icon">⚙️</div>
+        </div>
+        <div class="editor-main">
+          <div class="editor-tabs">
+            <button class="tab active">main.py</button>
+            <button class="tab">utils.py</button>
+          </div>
+          <div class="editor-content">
+            <div class="code-line">
+              <span class="line-number">1</span>
+              <span class="comment"># Process a list of items</span>
+            </div>
+            <div class="code-line">
+              <span class="line-number">2</span>
+              <span class="keyword">def</span>
+              <span class="function">process_items</span>(items):
+            </div>
+            <div class="code-line">
+              <span class="line-number">3</span>
+              <span
+                id="learning-target"
+                class="learning-underline"
+                onmouseenter="showTooltip(event)"
+                onmouseleave="hideTooltip()"
+              >
+                result = []</span
+              >
+            </div>
+            <div class="code-line">
+              <span class="line-number">4</span>
+              <span class="learning-underline">
+                <span class="keyword">for</span> item
+                <span class="keyword">in</span> items:</span
+              >
+            </div>
+            <div class="code-line">
+              <span class="line-number">5</span>
+              <span class="learning-underline">
+                result.append(item * <span class="string">2</span>)</span
+              >
+            </div>
+            <div class="code-line">
+              <span class="line-number">6</span>
+              <span class="learning-underline">
+                <span class="keyword">return</span> result</span
+              >
+            </div>
+            <div class="code-line">
+              <span class="line-number">7</span>
+            </div>
+            <div class="code-line">
+              <span class="line-number">8</span>
+              <span class="comment"># Usage</span>
+            </div>
+            <div class="code-line">
+              <span class="line-number">9</span>
+              numbers = [<span class="string">1</span>,
+              <span class="string">2</span>, <span class="string">3</span>,
+              <span class="string">4</span>, <span class="string">5</span>]
+            </div>
+            <div class="code-line">
+              <span class="line-number">10</span>
+              doubled = <span class="function">process_items</span>(numbers)
+            </div>
+
+            <!-- Tooltip -->
+            <div id="tooltip" class="tooltip">
+              <div class="tooltip-header">
+                <span class="tooltip-icon">💡</span>
+                <span>Learning Moment: Simplify with List Comprehension</span>
+              </div>
+              <div class="tooltip-content">
+                This pattern can be written more concisely using Python's list
+                comprehension, which is more Pythonic and often faster.
+              </div>
+              <div class="tooltip-actions">
+                <button class="tooltip-btn primary" onclick="showScreen(2)">
+                  Show me
+                </button>
+                <button class="tooltip-btn" onclick="remindLater()">
+                  Remind later
+                </button>
+                <button class="tooltip-btn" onclick="dismissLearning()">
+                  Dismiss
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screen 2: Expanded Learning Card -->
+    <div id="screen2" class="screen">
+      <div class="learning-panel">
+        <div class="code-section">
+          <div class="editor-tabs">
+            <button class="tab active">main.py</button>
+          </div>
+          <div style="padding: 20px">
+            <div class="code-line">
+              <span class="line-number">1</span>
+              <span class="comment"># Process a list of items</span>
+            </div>
+            <div class="code-line">
+              <span class="line-number">2</span>
+              <span class="keyword">def</span>
+              <span class="function">process_items</span>(items):
+            </div>
+            <div class="code-line">
+              <span class="line-number">3</span>
+              <span class="learning-underline"> result = []</span>
+            </div>
+            <div class="code-line">
+              <span class="line-number">4</span>
+              <span class="learning-underline">
+                <span class="keyword">for</span> item
+                <span class="keyword">in</span> items:</span
+              >
+            </div>
+            <div class="code-line">
+              <span class="line-number">5</span>
+              <span class="learning-underline">
+                result.append(item * <span class="string">2</span>)</span
+              >
+            </div>
+            <div class="code-line">
+              <span class="line-number">6</span>
+              <span class="learning-underline">
+                <span class="keyword">return</span> result</span
+              >
+            </div>
+          </div>
+        </div>
+        <div class="explanation-panel">
+          <div class="panel-header">
+            <div class="panel-title">
+              <span>💡</span>
+              <span>List Comprehension Pattern</span>
+            </div>
+            <button class="close-btn" onclick="showScreen(1)">×</button>
+          </div>
+
+          <div class="comparison-section">
+            <div class="comparison-title">❌ Current Approach</div>
+            <div class="code-block">
+              <span class="variable">result</span> = []<br />
+              <span class="keyword">for</span>
+              <span class="variable">item</span>
+              <span class="keyword">in</span>
+              <span class="variable">items</span>:<br />
+              &nbsp;&nbsp;&nbsp;&nbsp;<span class="variable">result</span
+              >.append(<span class="variable">item</span> *
+              <span class="string">2</span>)<br />
+              <span class="keyword">return</span>
+              <span class="variable">result</span>
+            </div>
+
+            <div class="comparison-title">✅ Better Pattern</div>
+            <div class="code-block">
+              <span class="keyword">return</span> [<span class="variable"
+                >item</span
+              >
+              * <span class="string">2</span> <span class="keyword">for</span>
+              <span class="variable">item</span>
+              <span class="keyword">in</span>
+              <span class="variable">items</span>]
+            </div>
+          </div>
+
+          <div class="why-section">
+            <div class="why-title">Why This Matters</div>
+            <div class="why-content">
+              <p>
+                <strong>1. More Readable:</strong> List comprehensions express
+                the intent directly - "create a list by transforming each item".
+              </p>
+              <p style="margin-top: 10px">
+                <strong>2. Better Performance:</strong> List comprehensions are
+                optimized at the C level in Python, making them faster than
+                explicit loops.
+              </p>
+              <p style="margin-top: 10px">
+                <strong>3. Pythonic Code:</strong> This is the idiomatic way to
+                write such transformations in Python, following PEP 8 style
+                guidelines.
+              </p>
+              <p style="margin-top: 10px">
+                <strong>4. Less Code:</strong> Reduces 4 lines to 1, making your
+                codebase more maintainable.
+              </p>
+            </div>
+          </div>
+
+          <div class="related-links">
+            <div class="comparison-title">Learn More</div>
+            <a href="#" class="link-item"
+              >→ Python List Comprehensions Tutorial</a
+            >
+            <a href="#" class="link-item"
+              >→ Performance Comparison: Loops vs Comprehensions</a
+            >
+            <a href="#" class="link-item">→ PEP 202: List Comprehensions</a>
+            <a href="#" class="link-item"
+              >→ Advanced Patterns: Nested Comprehensions</a
+            >
+          </div>
+
+          <button class="practice-btn" onclick="showPractice()">
+            Practice This Pattern 🎯
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screen 3: Learning Dashboard -->
+    <div id="screen3" class="screen">
+      <div class="dashboard">
+        <div class="dashboard-header">
+          <div class="dashboard-title">Your Learning Journey</div>
+          <div class="dashboard-subtitle">
+            Track your progress and explore new patterns
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value">24</div>
+            <div class="stat-label">Patterns Learned</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">12</div>
+            <div class="stat-label">Anti-patterns Avoided</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">7</div>
+            <div class="stat-label">Day Streak</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">3</div>
+            <div class="stat-label">Languages Active</div>
+          </div>
+        </div>
+
+        <div class="chart-section">
+          <div class="chart-title">Learning Categories This Week</div>
+
+          <div class="progress-bar-container">
+            <div class="progress-label">
+              <span>Syntax Improvements</span>
+              <span>85%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 85%"></div>
+            </div>
+          </div>
+
+          <div class="progress-bar-container">
+            <div class="progress-label">
+              <span>Design Patterns</span>
+              <span>65%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 65%"></div>
+            </div>
+          </div>
+
+          <div class="progress-bar-container">
+            <div class="progress-label">
+              <span>Performance Optimization</span>
+              <span>45%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 45%"></div>
+            </div>
+          </div>
+
+          <div class="progress-bar-container">
+            <div class="progress-label">
+              <span>Security Best Practices</span>
+              <span>30%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 30%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-section">
+          <div class="chart-title">Recent Learning Moments</div>
+          <div class="learning-list">
+            <div class="learning-item" onclick="showScreen(2)">
+              <div class="learning-icon">🐍</div>
+              <div class="learning-details">
+                <div class="learning-name">List Comprehensions</div>
+                <div class="learning-meta">Python • Syntax • 2 hours ago</div>
+              </div>
+            </div>
+            <div class="learning-item">
+              <div class="learning-icon" style="background: #61dafb">⚛️</div>
+              <div class="learning-details">
+                <div class="learning-name">React Hooks Dependencies</div>
+                <div class="learning-meta">
+                  JavaScript • Best Practices • Yesterday
+                </div>
+              </div>
+            </div>
+            <div class="learning-item">
+              <div class="learning-icon" style="background: #f1502f">🎯</div>
+              <div class="learning-details">
+                <div class="learning-name">Async/Await Error Handling</div>
+                <div class="learning-meta">
+                  JavaScript • Patterns • 2 days ago
+                </div>
+              </div>
+            </div>
+            <div class="learning-item">
+              <div class="learning-icon" style="background: #007acc">📘</div>
+              <div class="learning-details">
+                <div class="learning-name">Type Narrowing with Guards</div>
+                <div class="learning-meta">
+                  TypeScript • Type Safety • 3 days ago
+                </div>
+              </div>
+            </div>
+            <div class="learning-item">
+              <div class="learning-icon" style="background: #ff6b6b">🔒</div>
+              <div class="learning-details">
+                <div class="learning-name">SQL Injection Prevention</div>
+                <div class="learning-meta">Python • Security • 4 days ago</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz-section">
+          <div class="quiz-title">🎯 Ready for Practice?</div>
+          <div class="quiz-description">
+            Test your knowledge with a quick quiz on patterns you've learned
+            this week
+          </div>
+          <button class="quiz-btn" onclick="startQuiz()">
+            Start Practice Quiz
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screen 4: Settings -->
+    <div id="screen4" class="screen">
+      <div class="settings">
+        <div class="dashboard-header">
+          <div class="dashboard-title">Learning Preferences</div>
+          <div class="dashboard-subtitle">
+            Customize your learning experience
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <div class="section-title">
+            <span>🎯</span>
+            <span>Learning Mode</span>
+          </div>
+          <div class="mode-selector">
+            <div class="mode-card" onclick="selectMode(this, 'learner')">
+              <div class="mode-icon">🌱</div>
+              <div class="mode-name">Learner</div>
+              <div class="mode-description">
+                Frequent suggestions with detailed explanations
+              </div>
+            </div>
+            <div
+              class="mode-card selected"
+              onclick="selectMode(this, 'balanced')"
+            >
+              <div class="mode-icon">⚖️</div>
+              <div class="mode-name">Balanced</div>
+              <div class="mode-description">
+                Occasional prompts for important patterns
+              </div>
+            </div>
+            <div class="mode-card" onclick="selectMode(this, 'expert')">
+              <div class="mode-icon">🚀</div>
+              <div class="mode-name">Expert</div>
+              <div class="mode-description">Only anti-pattern warnings</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <div class="section-title">
+            <span>📚</span>
+            <span>Learning Topics</span>
+          </div>
+          <div class="checkbox-list">
+            <div class="checkbox-item">
+              <div class="checkbox checked" onclick="toggleCheckbox(this)">
+                ✓
+              </div>
+              <label class="checkbox-label">Syntax Improvements</label>
+            </div>
+            <div class="checkbox-item">
+              <div class="checkbox checked" onclick="toggleCheckbox(this)">
+                ✓
+              </div>
+              <label class="checkbox-label">Design Patterns</label>
+            </div>
+            <div class="checkbox-item">
+              <div class="checkbox checked" onclick="toggleCheckbox(this)">
+                ✓
+              </div>
+              <label class="checkbox-label">Performance Tips</label>
+            </div>
+            <div class="checkbox-item">
+              <div class="checkbox checked" onclick="toggleCheckbox(this)">
+                ✓
+              </div>
+              <label class="checkbox-label">Security Best Practices</label>
+            </div>
+            <div class="checkbox-item">
+              <div class="checkbox" onclick="toggleCheckbox(this)"></div>
+              <label class="checkbox-label">Accessibility</label>
+            </div>
+            <div class="checkbox-item">
+              <div class="checkbox checked" onclick="toggleCheckbox(this)">
+                ✓
+              </div>
+              <label class="checkbox-label">Error Handling</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <div class="section-title">
+            <span>🔔</span>
+            <span>Notification Settings</span>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-header">
+              <div class="setting-name">Enable Learning Suggestions</div>
+              <div class="toggle active" onclick="toggleSwitch(this)">
+                <div class="toggle-slider"></div>
+              </div>
+            </div>
+            <div class="setting-description">
+              Show green underlines and tooltips for learning opportunities
+            </div>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-header">
+              <div class="setting-name">Show Quick Tips</div>
+              <div class="toggle active" onclick="toggleSwitch(this)">
+                <div class="toggle-slider"></div>
+              </div>
+            </div>
+            <div class="setting-description">
+              Display brief learning hints during coding
+            </div>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-header">
+              <div class="setting-name">Weekly Summary Email</div>
+              <div class="toggle" onclick="toggleSwitch(this)">
+                <div class="toggle-slider"></div>
+              </div>
+            </div>
+            <div class="setting-description">
+              Receive a weekly email summarizing your learning progress
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <div class="section-title">
+            <span>⏱️</span>
+            <span>Suggestion Frequency</span>
+          </div>
+          <div class="setting-description" style="margin-bottom: 15px">
+            Control how often learning suggestions appear during your coding
+            sessions
+          </div>
+          <div class="slider-container">
+            <input
+              type="range"
+              min="1"
+              max="5"
+              value="3"
+              class="slider"
+              id="frequencySlider"
+            />
+            <div class="slider-labels">
+              <span>Minimal</span>
+              <span>Moderate</span>
+              <span>Frequent</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <div class="section-title">
+            <span>🚫</span>
+            <span>Do Not Disturb</span>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-header">
+              <div class="setting-name">During Debugging</div>
+              <div class="toggle active" onclick="toggleSwitch(this)">
+                <div class="toggle-slider"></div>
+              </div>
+            </div>
+            <div class="setting-description">
+              Pause learning suggestions when actively debugging
+            </div>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-header">
+              <div class="setting-name">During Live Coding Sessions</div>
+              <div class="toggle active" onclick="toggleSwitch(this)">
+                <div class="toggle-slider"></div>
+              </div>
+            </div>
+            <div class="setting-description">
+              Pause when screen sharing or presenting
+            </div>
+          </div>
+        </div>
+
+        <button class="save-settings-btn" onclick="saveSettings()">
+          Save Preferences
+        </button>
+      </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification">
+      <div class="notification-content">
+        <span class="notification-icon">✓</span>
+        <span id="notificationText">Settings saved successfully!</span>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
